@@ -1,0 +1,70 @@
+{"level":"error","message":"MongoDB connection error: options usenewurlparser, useunifiedtopology are not supported","timestamp":"2026-02-01T08:00:57.927Z"}
+{"level":"info","message":"Server running on port 3000","timestamp":"2026-02-01T08:00:57.933Z"}
+{"level":"error","message":"MongoDB connection error: options usenewurlparser, useunifiedtopology are not supported","timestamp":"2026-02-01T08:01:40.232Z"}
+{"level":"error","message":"MongoDB connection error: options usenewurlparser, useunifiedtopology are not supported","timestamp":"2026-02-01T08:01:52.707Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-02-01T08:02:39.325Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-02-01T08:02:42.766Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-02-01T08:02:46.025Z"}
+{"level":"info","message":"MongoDB connected successfully","timestamp":"2026-02-01T08:02:48.069Z"}
+{"level":"info","message":"POST /auth/register - ::1","timestamp":"2026-02-01T09:32:34.733Z"}
+{"level":"info","message":"POST /api/auth/register - ::1","timestamp":"2026-02-01T09:32:44.747Z"}
+{"level":"info","message":"POST /api/auth/register - ::1","timestamp":"2026-02-01T09:36:17.067Z"}
+{"level":"info","message":"POST /api/auth/register - ::1","timestamp":"2026-02-01T09:37:07.598Z"}
+{"level":"info","message":"POST /api/auth/register - ::1","timestamp":"2026-02-01T09:42:56.847Z"}
+{"level":"info","message":"POST /auth/login - ::1","timestamp":"2026-02-01T09:43:16.841Z"}
+{"level":"info","message":"POST /api/auth/login - ::1","timestamp":"2026-02-01T09:43:31.325Z"}
+{"level":"info","message":"POST /branches - ::1","timestamp":"2026-02-01T09:43:50.015Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T09:43:57.319Z"}
+{"level":"info","message":"POST /transports - ::1","timestamp":"2026-02-01T09:44:31.107Z"}
+{"level":"info","message":"POST /api/transports - ::1","timestamp":"2026-02-01T09:44:38.121Z"}
+{"level":"info","message":"POST /api/auth/register - ::1","timestamp":"2026-02-01T09:45:56.317Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T09:46:41.943Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T09:48:18.005Z"}
+{"level":"info","message":"GET /admins - ::1","timestamp":"2026-02-01T09:50:31.561Z"}
+{"level":"info","message":"GET /api/admins - ::1","timestamp":"2026-02-01T09:50:38.294Z"}
+{"level":"info","message":"GET /api/admins - ::1","timestamp":"2026-02-01T09:51:21.126Z"}
+{"level":"info","message":"POST /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T09:52:25.167Z"}
+{"level":"info","message":"PUT /api/admins/ - ::1","timestamp":"2026-02-01T09:52:41.988Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T09:53:22.940Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T09:56:27.096Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T10:01:22.509Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T10:14:05.559Z"}
+{"level":"error","message":"Update Admin error: Admin validation failed: permissions: Cast to embedded failed for value \"addBranch\" (type string) at path \"permissions\" because of \"ObjectParameterError\", permissions.1._id: Cast to ObjectId failed for value \"addBranch\" (type string) at path \"_id\" because of \"BSONError\"","timestamp":"2026-02-01T10:14:05.609Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T10:16:38.385Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T10:19:46.258Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T10:24:09.637Z"}
+{"level":"error","message":"Update Admin error: Admin validation failed: permissions: Cast to embedded failed for value \"addBranch\" (type string) at path \"permissions\" because of \"ObjectParameterError\", permissions.1._id: Cast to ObjectId failed for value \"addBranch\" (type string) at path \"_id\" because of \"BSONError\"","timestamp":"2026-02-01T10:24:09.685Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T10:25:11.438Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T10:25:22.037Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T10:25:47.886Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T10:29:02.889Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T10:29:51.299Z"}
+{"level":"info","message":"POST /api/auth/login - ::1","timestamp":"2026-02-01T10:30:43.484Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T10:31:02.405Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T10:34:07.426Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T10:34:14.111Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T10:45:58.522Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T10:49:13.565Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T10:49:37.988Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T10:49:47.800Z"}
+{"level":"info","message":"PUT /api/admins/697e0a288a2b2f68fa9800dc - ::1","timestamp":"2026-02-01T10:55:52.031Z"}
+{"level":"info","message":"POST /api/auth/login - ::1","timestamp":"2026-02-01T10:56:12.825Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T10:56:30.660Z"}
+{"level":"info","message":"POST /api/admins - ::1","timestamp":"2026-02-01T10:57:35.115Z"}
+{"level":"error","message":"Token verification error: jwt expired","timestamp":"2026-02-01T10:57:35.117Z"}
+{"level":"info","message":"POST /api/auth/login - ::1","timestamp":"2026-02-01T10:58:38.646Z"}
+{"level":"info","message":"POST /api/admins - ::1","timestamp":"2026-02-01T10:58:56.340Z"}
+{"level":"error","message":"400 - Expected double-quoted property name in JSON at position 82 (line 5 column 3) - /api/admins","timestamp":"2026-02-01T11:00:56.419Z"}
+{"level":"info","message":"POST /api/admins - ::1","timestamp":"2026-02-01T11:02:19.634Z"}
+{"level":"info","message":"POST /api/admins - ::1","timestamp":"2026-02-01T11:02:30.484Z"}
+{"level":"info","message":"POST /api/auth/login - ::1","timestamp":"2026-02-01T11:02:58.134Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T11:03:11.816Z"}
+{"level":"info","message":"POST /api/admins - ::1","timestamp":"2026-02-01T11:07:37.360Z"}
+{"level":"info","message":"POST /api/branches - ::1","timestamp":"2026-02-01T11:07:44.408Z"}
+{"level":"info","message":"GET /api/branches - ::1","timestamp":"2026-02-01T11:09:36.482Z"}
+{"level":"info","message":"POST /api/auth/login - ::1","timestamp":"2026-02-01T11:09:51.526Z"}
+{"level":"info","message":"GET /api/branches - ::1","timestamp":"2026-02-01T11:10:03.771Z"}
+{"level":"info","message":"GET /api/staffs - ::1","timestamp":"2026-02-01T11:11:11.266Z"}
+{"level":"error","message":"Token verification error: jwt expired","timestamp":"2026-02-01T11:11:11.267Z"}
+{"level":"info","message":"GET /api/staffs - ::1","timestamp":"2026-02-01T11:11:17.430Z"}
+{"level":"info","message":"GET /api/admins - ::1","timestamp":"2026-02-01T11:12:20.558Z"}

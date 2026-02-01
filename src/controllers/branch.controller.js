@@ -1,53 +1,44 @@
-import Branch from "../models/branch.model.js";
+import { Branch } from "../models/branch.model.js";
+import { logger } from "../config/logger.js";
 
-export async function createBranch(req, res) {
-  if (req.role !== "superadmin") return res.status(403).json({ success: false, message: "Sizda ruxsat yo'q" });
-  try {
-    const branch = new Branch(req.body);
-    await branch.save();
-    res.json({ success: true, branch });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
-}
-
-export async function getAllBranches(req, res) {
+export const getBranches = async (req, res) => {
   try {
     const branches = await Branch.find();
-    res.json({ success: true, branches });
+    return res.json({ branches });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    logger.error("Get Branches error: " + err.message);
+    return res.status(500).json({ message: "Internal server error" });
   }
-}
+};
 
-export async function getSingleBranch(req, res) {
+export const addBranch = async (req, res) => {
   try {
-    const branch = await Branch.findById(req.params.id);
-    if (!branch) return res.status(404).json({ success: false, message: "Branch topilmadi" });
-    res.json({ success: true, branch });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
-}
+    const { name, address, time } = req.body;
 
-export async function updateBranch(req, res) {
-  if (req.role !== "superadmin") return res.status(403).json({ success: false, message: "Sizda ruxsat yo'q" });
+    const newBranch = await Branch.create({ name, address, time });
+    return res.json({ message: "Branch added successfully", branch: newBranch });
+  } catch (err) {
+    logger.error("Add Branch error: " + err.message);
+    return res.status(500).json({ message: "Internal server error" });
+  }
+};
+export const updateBranch = async (req, res) => {
   try {
     const branch = await Branch.findByIdAndUpdate(req.params.id, req.body, { new: true });
-    if (!branch) return res.status(404).json({ success: false, message: "Branch topilmadi" });
-    res.json({ success: true, branch });
+    if (!branch) return res.status(404).json({ message: "Branch not found" });
+    res.json({ message: "Branch updated", branch });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    logger.error("UpdateBranch error: " + err.message);
+    res.status(500).json({ message: "Internal server error" });
   }
-}
-
-export async function deleteBranch(req, res) {
-  if (req.role !== "superadmin") return res.status(403).json({ success: false, message: "Sizda ruxsat yo'q" });
+};
+export const deleteBranch = async (req, res) => {
   try {
     const branch = await Branch.findByIdAndDelete(req.params.id);
-    if (!branch) return res.status(404).json({ success: false, message: "Branch topilmadi" });
-    res.json({ success: true, message: "Branch o'chirildi" });
+    if (!branch) return res.status(404).json({ message: "Branch not found" });
+    res.json({ message: "Branch deleted" });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    logger.error("DeleteBranch error: " + err.message);
+    res.status(500).json({ message: "Internal server error" });
   }
-}
+};

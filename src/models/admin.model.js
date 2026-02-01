@@ -3,8 +3,19 @@ import mongoose from "mongoose";
 const adminSchema = new mongoose.Schema({
   username: { type: String, required: true, unique: true },
   password: { type: String, required: true },
-  role: { type: String, default: "superadmin" },
-  createdAt: { type: Date, default: Date.now }
+  role: { type: String, default: "Admin" },
+  permissions: [
+    {
+      permissionModel: { type: String, required: true },
+      permission: [
+        {
+          type: String,
+          enum: ["create", "read", "update", "delete"],
+          required: true
+        }
+      ]
+    }
+  ]
 });
 
-export default mongoose.model("Admin", adminSchema);
+export const Admin = mongoose.model("Admin", adminSchema);

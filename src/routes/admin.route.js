@@ -1,21 +1,43 @@
 import express from "express";
-import checkToken from "../middlewares/checkToken.js";
 import {
-  createAdmin,
-  createSuperAdmin,
-  getAllAdmins,
-  getSingleAdmin,
-  updateAdmin,
-  deleteAdmin
+  addAdmin,
+  getAdmins,
+  deleteAdmin,
+  updateAdmin
 } from "../controllers/admin.controller.js";
 
-const router = express.Router();
+import { checkToken, checkPermission } from "../middlewares/auth.middleware.js";
+import { validate } from "../middlewares/validate.middleware.js";
 
-router.post("/superadmin", createSuperAdmin);
-router.post("/", checkToken, createAdmin);
-router.get("/", checkToken, getAllAdmins);
-router.get("/:id", checkToken, getSingleAdmin);
-router.put("/:id", checkToken, updateAdmin);
-router.delete("/:id", checkToken, deleteAdmin);
+import { adminSchema } from "../validations/admin.validator.js";
+import { adminUpdateSchema } from "../validations/admin.update.validator.js";
+
+const router = express.Router();
+router.get(
+  "/",
+  checkToken,
+  checkPermission("Admin", "read"),
+  getAdmins
+);
+router.post(
+  "/",
+  checkToken,
+  checkPermission("Admin", "create"),
+  validate(adminSchema),
+  addAdmin
+);
+router.put(
+  "/:id",
+  checkToken,
+  checkPermission("Branch", "add"), 
+  validate(adminUpdateSchema),
+  updateAdmin
+);
+router.delete(
+  "/:id",
+  checkToken,
+  checkPermission("Admin", "delete"),
+  deleteAdmin
+);
 
 export default router;

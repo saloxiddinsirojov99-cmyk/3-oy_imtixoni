@@ -1,24 +1,18 @@
 import express from "express";
 import {
-  createStaff,
-  getAllStaff,
-  getSingleStaff,
+  getStaffs,
+  getStaffById,
   updateStaff,
-  deleteStaff,
+  deleteStaff
 } from "../controllers/staff.controller.js";
 
-import checkToken from "../middlewares/checkToken.js";
+import { checkToken, checkPermission } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
 
-router.post("/", checkToken, createStaff);
-
-router.get("/", checkToken, getAllStaff);
-
-router.get("/:id", checkToken, getSingleStaff);
-
-router.put("/:id", checkToken, updateStaff);
-
-router.delete("/:id", checkToken, deleteStaff);
+router.get("/", checkToken, checkPermission("Staff", "read"), getStaffs);
+router.get("/:id", checkToken, checkPermission("Staff", "read"), getStaffById);
+router.put("/:id", checkToken, checkPermission("Staff", "update"), updateStaff);
+router.delete("/:id", checkToken, checkPermission("Staff", "delete"), deleteStaff);
 
 export default router;

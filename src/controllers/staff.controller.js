@@ -1,64 +1,44 @@
-import Staff from "../models/staff.model.js";
-import bcrypt from "bcrypt";
-
-export const createStaff = async (req, res, next) => {
+import { Staff } from "../models/staff.model.js";
+import { logger } from "../config/logger.js";
+export const getStaffs = async (req, res) => {
   try {
-    const { username, password, role, branch, gender } = req.body;
-    const hashed = await bcrypt.hash(password, 10);
-
-    const newStaff = await Staff.create({
-      username,
-      password: hashed,
-      role,
-      branch,
-      gender,
-    });
-
-    res.json({ success: true, data: newStaff });
+    const staffs = await Staff.find().populate("branch");
+    res.json(staffs);
   } catch (err) {
-    next(err);
+    logger.error("GetStaffs error: " + err.message);
+    res.status(500).json({ message: "Internal server error" });
   }
 };
 
-export const getAllStaff = async (req, res, next) => {
+export const getStaffById = async (req, res) => {
   try {
-    const user = req.user;
-    let staffList;
-    if (user.role === "superadmin") {
-      staffList = await Staff.find();
-    } else {
-      staffList = await Staff.find({ branch: user.branch });
-    }
-    res.json({ success: true, data: staffList });
+    const staff = await Staff.findById(req.params.id).populate("branch");
+    if (!staff) return res.status(404).json({ message: "Staff not found" });
+    res.json(staff);
   } catch (err) {
-    next(err);
+    logger.error("GetStaffById error: " + err.message);
+    res.status(500).json({ message: "Internal server error" });
   }
 };
 
-export const getSingleStaff = async (req, res, next) => {
+export const updateStaff = async (req, res) => {
   try {
-    const staff = await Staff.findById(req.params.id);
-    if (!staff) return res.status(404).json({ success: false, message: "Not found" });
-    res.json({ success: true, data: staff });
+    const staff = await Staff.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    if (!staff) return res.status(404).json({ message: "Staff not found" });
+    res.json({ message: "Staff updated", staff });
   } catch (err) {
-    next(err);
+    logger.error("UpdateStaff error: " + err.message);
+    res.status(500).json({ message: "Internal server error" });
   }
 };
 
-export const updateStaff = async (req, res, next) => {
+export const deleteStaff = async (req, res) => {
   try {
-    const updated = await Staff.findByIdAndUpdate(req.params.id, req.body, { new: true });
-    res.json({ success: true, data: updated });
+    const staff = await Staff.findByIdAndDelete(req.params.id);
+    if (!staff) return res.status(404).json({ message: "Staff not found" });
+    res.json({ message: "Staff deleted" });
   } catch (err) {
-    next(err);
-  }
-};
-
-export const deleteStaff = async (req, res, next) => {
-  try {
-    await Staff.findByIdAndDelete(req.params.id);
-    res.json({ success: true, message: "Deleted successfully" });
-  } catch (err) {
-    next(err);
+    logger.error("DeleteStaff error: " + err.message);
+    res.status(500).json({ message: "Internal server error" });
   }
 };

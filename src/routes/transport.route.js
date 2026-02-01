@@ -1,51 +1,23 @@
 import express from "express";
 import {
-  createTransport,
-  getAllTransports,
-  getSingleTransport,
+  addTransport,
   updateTransport,
   deleteTransport,
+  getTransports
 } from "../controllers/transport.controller.js";
 
-import checkToken from "../middlewares/checkToken.js";
+import { checkToken, checkPermission } from "../middlewares/auth.middleware.js";
+import { validate } from "../middlewares/validate.middleware.js";
+import { transportSchema } from "../validations/transport.validator.js";
 
 const router = express.Router();
 
-router.post("/", checkToken, (req, res, next) => {
-  if (req.user.role !== "admin" && req.user.role !== "superadmin")
-    return res.status(403).json({ success: false, message: "Forbidden" });
-  next();
-}, createTransport);
+router.get("/", checkToken, checkPermission("Transport", "read"), getTransports);
 
-router.get("/", checkToken, async (req, res) => {
-  try {
-    if (!req.user.permissions?.transport?.read) {
-      return res.status(403).json({ success: false, message: "Sizda o‘qish ruxsati yo‘q" });
-    }
-    const transports = await Transport.find();
-    res.json({ success: true, transports });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
-});
+router.post("/", checkToken, checkPermission("Transport", "create"), validate(transportSchema), addTransport);
 
-router.get("/:id", checkToken, (req, res, next) => {
-  if (req.user.role !== "admin" && req.user.role !== "superadmin")
-    return res.status(403).json({ success: false, message: "Forbidden" });
-  next();
-}, getSingleTransport);
+router.put("/:id", checkToken, checkPermission("Transport", "update"), updateTransport);
 
-router.put("/:id", checkToken, (req, res, next) => {
-  if (req.user.role !== "admin" && req.user.role !== "superadmin")
-    return res.status(403).json({ success: false, message: "Forbidden" });
-  next();
-}, updateTransport);
-
-router.delete("/:id", checkToken, (req, res, next) => {
-  if (req.user.role !== "admin" && req.user.role !== "superadmin")
-    return res.status(403).json({ success: false, message: "Forbidden" });
-  next();
-}, deleteTransport);
-
+router.delete("/:id", checkToken, checkPermission("Transport", "delete"), deleteTransport);
 
 export default router;

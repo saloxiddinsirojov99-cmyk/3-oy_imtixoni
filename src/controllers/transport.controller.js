@@ -1,49 +1,43 @@
-import Transport from "../models/transport.model.js";
+import { Transport } from "../models/transport.model.js";
+import { logger } from "../config/logger.js";
 
-export const createTransport = async (req, res) => {
-  try {
-    const transport = await Transport.create(req.body);
-    res.status(201).json({ success: true, data: transport });
-  } catch (err) {
-    res.status(400).json({ success: false, message: err.message });
-  }
-};
-
-export const getAllTransports = async (req, res) => {
+export const getTransports = async (req, res) => {
   try {
     const transports = await Transport.find().populate("branch");
-    res.status(200).json({ success: true, data: transports });
+    res.json(transports);
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    logger.error("GetTransports error: " + err.message);
+    res.status(500).json({ message: "Internal server error" });
   }
 };
 
-export const getSingleTransport = async (req, res) => {
+export const addTransport = async (req, res) => {
   try {
-    const transport = await Transport.findById(req.params.id).populate("branch");
-    if (!transport) return res.status(404).json({ success: false, message: "Not found" });
-    res.status(200).json({ success: true, data: transport });
+    const transport = await Transport.create(req.body);
+    res.json({ message: "Transport added", transport });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    logger.error("AddTransport error: " + err.message);
+    res.status(500).json({ message: "Internal server error" });
   }
 };
 
 export const updateTransport = async (req, res) => {
   try {
     const transport = await Transport.findByIdAndUpdate(req.params.id, req.body, { new: true });
-    if (!transport) return res.status(404).json({ success: false, message: "Not found" });
-    res.status(200).json({ success: true, data: transport });
+    if (!transport) return res.status(404).json({ message: "Transport not found" });
+    res.json({ message: "Transport updated", transport });
   } catch (err) {
-    res.status(400).json({ success: false, message: err.message });
+    logger.error("UpdateTransport error: " + err.message);
+    res.status(500).json({ message: "Internal server error" });
   }
 };
-
 export const deleteTransport = async (req, res) => {
   try {
     const transport = await Transport.findByIdAndDelete(req.params.id);
-    if (!transport) return res.status(404).json({ success: false, message: "Not found" });
-    res.status(200).json({ success: true, message: "Deleted" });
+    if (!transport) return res.status(404).json({ message: "Transport not found" });
+    res.json({ message: "Transport deleted" });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    logger.error("DeleteTransport error: " + err.message);
+    res.status(500).json({ message: "Internal server error" });
   }
 };

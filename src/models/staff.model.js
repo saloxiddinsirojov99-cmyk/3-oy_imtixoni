@@ -1,12 +1,12 @@
 import mongoose from "mongoose";
-import permissionSchema from "./permission.model.js";
 
 const staffSchema = new mongoose.Schema({
+  branch: { type: mongoose.Schema.Types.ObjectId, ref: "Branch" },
   username: { type: String, required: true, unique: true },
   password: { type: String, required: true },
-  branch: { type: mongoose.Schema.Types.ObjectId, ref: "Branch" },
-  role: { type: String, enum: ["staff"], default: "staff" },
-  permissions: { type: permissionSchema, default: () => ({}) }
-}, { timestamps: true });
+  birthDate: Date,
+  gender: String,
+  role: { type: String, enum: ["Staff", "Admin"], default: "Staff" },
+});
 
-export default mongoose.model("Staff", staffSchema);
+export const Staff = mongoose.model("Staff", staffSchema);
